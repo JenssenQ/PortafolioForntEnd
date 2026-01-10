@@ -3,28 +3,27 @@ document.addEventListener('DOMContentLoaded', function(){
     const hmtl = document.documentElement;
     const icon = themeToggle.querySelector('i');
 
-    const savedTheme = localStorage.getItem('theme');
-    const preferDark = window.matchMedia('(prefers-color-scheme: dark').matches;
+    const savedTheme = sessionStorage.getItem('theme');
+    const preferDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
     //Por si el sistema del usuario tiene tema oscuro predeterminado
-
     if (savedTheme === 'dark' || (!savedTheme && preferDark)){
         hmtl.classList.add('dark');
         icon.classList.replace('fa-moon', 'fa-sun');
         document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
     }
 
-    //Cambio de tema al darle click al incono
+    //Cambio de tema al darle click al icono
     themeToggle.addEventListener('click', function(){
         hmtl.classList.toggle('dark');
 
         if (hmtl.classList.contains('dark')){
             icon.classList.replace('fa-moon', 'fa-sun');
-            localStorage.setItem('theme' , 'dark');
+            sessionStorage.setItem('theme', 'dark');
             document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
         }else{
             icon.classList.replace('fa-sun', 'fa-moon');
-            localStorage.setItem('theme' , 'light');
+            sessionStorage.setItem('theme', 'light');
             document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0070f3');
         }
     });
@@ -56,8 +55,8 @@ document.addEventListener('DOMContentLoaded', function(){
     }
 
     // smooth scroll
-    document.querySelectorAll('a[href^="#"').forEach(anchor => {anchor.addEventListener('click', function(e){
-
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e){
             const targetId = this.getAttribute('href');
             const targetElement = document.querySelector(targetId);
 
@@ -100,22 +99,22 @@ document.addEventListener('DOMContentLoaded', function(){
     window.addEventListener('scroll', checkScroll);
     checkScroll();
 
-    //intersction observer para las animaciones
+    //intersection observer para las animaciones
     const observerOptions = {
         root: null,
         rootMargin: '0px',
         threshold: 0.1
     };
 
-    const obverser = new IntersectionObserver((entries, obverser) => {
+    const observer = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if(entry.isIntersecting){
                 entry.target.classList.add('opacity-100', 'translate-y-0');
                 entry.target.classList.remove('opacity-0', 'translate-y-4');
-                //parar las animaciones cuando el obverser este triggered
+                //parar las animaciones cuando el observer este triggered
                 observer.unobserve(entry.target);
             }
-        })
+        });
     }, observerOptions);
 
     //Animacion terminal
@@ -124,7 +123,7 @@ document.addEventListener('DOMContentLoaded', function(){
     const commandSpan = document.querySelector('.command-text');
 
     if(terminalContainer && terminalContent && commandSpan) {
-        const  commandText = "Apasionado por crear experiencias digitales con propósito, detalle y calidad. Cada línea de código es un paso hacia soluciones funcionales y visualmente impactantes.";
+        const commandText = "Apasionado por crear experiencias digitales con propósito, detalle y calidad. Cada línea de código es un paso hacia soluciones funcionales y visualmente impactantes.";
         let i = 0;
         const typeCommand = () => {
             if(i < commandText.length){
@@ -172,14 +171,13 @@ document.addEventListener('DOMContentLoaded', function(){
     const projectsSlider = document.getElementById('projectsSlider');
 
     if (sliderPrev && sliderNext && projectsGroupsContainer && projectsSlider) {
-        let currentGroup = 0; // Índice del grupo actual (0 = proyectos 1-3, 1 = proyectos 4-6)
+        let currentGroup = 0;
         const projectGroups = projectsGroupsContainer.querySelectorAll('.projects-group');
         const totalGroups = projectGroups.length;
         
         // Función para actualizar qué grupo se muestra con animaciones
         function updateSlider(direction = 'next') {
             projectGroups.forEach((group, index) => {
-                // Asegurar que todos los grupos tengan position absolute y estén preparados
                 group.style.position = 'absolute';
                 group.style.top = '0';
                 group.style.left = '0';
@@ -187,11 +185,9 @@ document.addEventListener('DOMContentLoaded', function(){
                 group.style.transition = 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out';
                 
                 if (index === currentGroup) {
-                    // Mostrar el grupo activo con animación
                     group.style.display = 'block';
                     group.style.zIndex = '2';
                     
-                    // Preparar para animación de entrada
                     if (direction === 'next') {
                         group.style.transform = 'translateX(100%)';
                     } else {
@@ -199,19 +195,15 @@ document.addEventListener('DOMContentLoaded', function(){
                     }
                     group.style.opacity = '0';
                     
-                    // Forzar reflow para que la animación funcione
                     group.offsetHeight;
                     
-                    // Aplicar animación de entrada
                     requestAnimationFrame(() => {
                         group.style.opacity = '1';
                         group.style.transform = 'translateX(0)';
                         group.classList.add('active');
                     });
                 } else {
-                    // Ocultar otros grupos con animación
                     if (group.classList.contains('active') && group.style.display !== 'none') {
-                        // Si el grupo estaba visible, animarlo hacia afuera
                         group.style.zIndex = '1';
                         
                         if (direction === 'next') {
@@ -221,14 +213,12 @@ document.addEventListener('DOMContentLoaded', function(){
                         }
                         group.style.opacity = '0';
                         
-                        // Después de la animación, ocultarlo completamente
                         setTimeout(() => {
                             group.style.display = 'none';
                             group.classList.remove('active');
                             group.style.transition = '';
                         }, 500);
                     } else {
-                        // Si no estaba visible, mantenerlo oculto
                         group.style.display = 'none';
                         group.classList.remove('active');
                         group.style.zIndex = '0';
@@ -237,12 +227,10 @@ document.addEventListener('DOMContentLoaded', function(){
                 }
             });
             
-            // Actualizar estado de los botones
             sliderPrev.disabled = currentGroup === 0;
             sliderNext.disabled = currentGroup >= totalGroups - 1;
         }
 
-        // Navegar al siguiente grupo
         sliderNext.addEventListener('click', function() {
             if (currentGroup < totalGroups - 1) {
                 currentGroup++;
@@ -250,7 +238,6 @@ document.addEventListener('DOMContentLoaded', function(){
             }
         });
 
-        // Navegar al grupo anterior
         sliderPrev.addEventListener('click', function() {
             if (currentGroup > 0) {
                 currentGroup--;
@@ -258,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function(){
             }
         });
 
-        // Inicializar slider - configurar todos los grupos correctamente
+        // Inicializar slider
         projectGroups.forEach((group, index) => {
             group.style.position = 'absolute';
             group.style.top = '0';
@@ -279,7 +266,6 @@ document.addEventListener('DOMContentLoaded', function(){
             }
         });
         
-        // Actualizar estado de los botones
         sliderPrev.disabled = currentGroup === 0;
         sliderNext.disabled = currentGroup >= totalGroups - 1;
     }
