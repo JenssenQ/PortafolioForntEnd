@@ -164,4 +164,123 @@ document.addEventListener('DOMContentLoaded', function(){
             setTimeout(typeCommand, 1000);
         }
     }
+
+    // Slider de proyectos
+    const sliderPrev = document.getElementById('sliderPrev');
+    const sliderNext = document.getElementById('sliderNext');
+    const projectsGroupsContainer = document.getElementById('projectsGroupsContainer');
+    const projectsSlider = document.getElementById('projectsSlider');
+
+    if (sliderPrev && sliderNext && projectsGroupsContainer && projectsSlider) {
+        let currentGroup = 0; // Índice del grupo actual (0 = proyectos 1-3, 1 = proyectos 4-6)
+        const projectGroups = projectsGroupsContainer.querySelectorAll('.projects-group');
+        const totalGroups = projectGroups.length;
+        
+        // Función para actualizar qué grupo se muestra con animaciones
+        function updateSlider(direction = 'next') {
+            projectGroups.forEach((group, index) => {
+                // Asegurar que todos los grupos tengan position absolute y estén preparados
+                group.style.position = 'absolute';
+                group.style.top = '0';
+                group.style.left = '0';
+                group.style.width = '100%';
+                group.style.transition = 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out';
+                
+                if (index === currentGroup) {
+                    // Mostrar el grupo activo con animación
+                    group.style.display = 'block';
+                    group.style.zIndex = '2';
+                    
+                    // Preparar para animación de entrada
+                    if (direction === 'next') {
+                        group.style.transform = 'translateX(100%)';
+                    } else {
+                        group.style.transform = 'translateX(-100%)';
+                    }
+                    group.style.opacity = '0';
+                    
+                    // Forzar reflow para que la animación funcione
+                    group.offsetHeight;
+                    
+                    // Aplicar animación de entrada
+                    requestAnimationFrame(() => {
+                        group.style.opacity = '1';
+                        group.style.transform = 'translateX(0)';
+                        group.classList.add('active');
+                    });
+                } else {
+                    // Ocultar otros grupos con animación
+                    if (group.classList.contains('active') && group.style.display !== 'none') {
+                        // Si el grupo estaba visible, animarlo hacia afuera
+                        group.style.zIndex = '1';
+                        
+                        if (direction === 'next') {
+                            group.style.transform = 'translateX(-100%)';
+                        } else {
+                            group.style.transform = 'translateX(100%)';
+                        }
+                        group.style.opacity = '0';
+                        
+                        // Después de la animación, ocultarlo completamente
+                        setTimeout(() => {
+                            group.style.display = 'none';
+                            group.classList.remove('active');
+                            group.style.transition = '';
+                        }, 500);
+                    } else {
+                        // Si no estaba visible, mantenerlo oculto
+                        group.style.display = 'none';
+                        group.classList.remove('active');
+                        group.style.zIndex = '0';
+                        group.style.transition = '';
+                    }
+                }
+            });
+            
+            // Actualizar estado de los botones
+            sliderPrev.disabled = currentGroup === 0;
+            sliderNext.disabled = currentGroup >= totalGroups - 1;
+        }
+
+        // Navegar al siguiente grupo
+        sliderNext.addEventListener('click', function() {
+            if (currentGroup < totalGroups - 1) {
+                currentGroup++;
+                updateSlider('next');
+            }
+        });
+
+        // Navegar al grupo anterior
+        sliderPrev.addEventListener('click', function() {
+            if (currentGroup > 0) {
+                currentGroup--;
+                updateSlider('prev');
+            }
+        });
+
+        // Inicializar slider - configurar todos los grupos correctamente
+        projectGroups.forEach((group, index) => {
+            group.style.position = 'absolute';
+            group.style.top = '0';
+            group.style.left = '0';
+            group.style.width = '100%';
+            
+            if (index === currentGroup) {
+                group.style.display = 'block';
+                group.style.opacity = '1';
+                group.style.transform = 'translateX(0)';
+                group.style.zIndex = '2';
+                group.classList.add('active');
+            } else {
+                group.style.display = 'none';
+                group.style.opacity = '0';
+                group.style.zIndex = '0';
+                group.classList.remove('active');
+            }
+        });
+        
+        // Actualizar estado de los botones
+        sliderPrev.disabled = currentGroup === 0;
+        sliderNext.disabled = currentGroup >= totalGroups - 1;
+    }
 });
