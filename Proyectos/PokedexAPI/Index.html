@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéDex Interactiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="pokeball-icon">⚪</span>
+                    PokéDex
+                </h1>
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Buscar Pokémon por nombre o número..."
+                    autocomplete="off"
+                >
+                <button class="search-button" id="searchButton">
+                    🔍 Buscar
+                </button>
+            </div>
+            <div class="filter-container">
+                <select id="typeFilter" class="type-filter">
+                    <option value="">Todos los tipos</option>
+                    <option value="normal">Normal</option>
+                    <option value="fire">Fuego</option>
+                    <option value="water">Agua</option>
+                    <option value="grass">Planta</option>
+                    <option value="electric">Eléctrico</option>
+                    <option value="ice">Hielo</option>
+                    <option value="fighting">Lucha</option>
+                    <option value="poison">Veneno</option>
+                    <option value="ground">Tierra</option>
+                    <option value="flying">Volador</option>
+                    <option value="psychic">Psíquico</option>
+                    <option value="bug">Bicho</option>
+                    <option value="rock">Roca</option>
+                    <option value="ghost">Fantasma</option>
+                    <option value="dragon">Dragón</option>
+                    <option value="dark">Siniestro</option>
+                    <option value="steel">Acero</option>
+                    <option value="fairy">Hada</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Cargando Pokémon...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <!-- Pokemon Grid -->
+        <section class="pokemon-grid" id="pokemonGrid"></section>
+
+        <!-- Load More Button -->
+        <div class="load-more-container">
+            <button class="load-more-button" id="loadMoreButton">
+                Cargar más Pokémon
+            </button>
+        </div>
+
+        <!-- Pokemon Detail Modal -->
+        <div class="modal" id="pokemonModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Datos proporcionados por <a href="https://pokeapi.co" target="_blank" rel="noopener">PokeAPI</a></p>
+            <p>Proyecto Integrador © 2024</p>
+        </footer>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
